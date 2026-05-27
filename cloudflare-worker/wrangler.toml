@@ -1,0 +1,21 @@
+name = "databreachtoday-proxy"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Free tier limits:
+# - 100,000 requests/day
+# - 10ms CPU time per request (subrequest time excluded)
+# - 128MB memory
+
+[vars]
+# Set PROXY_SECRET via: wrangler secret put PROXY_SECRET
+# This matches PROXY_SECRET in your Next.js .env.local
+
+[[routes]]
+# Optional: bind to a custom domain
+# pattern = "proxy.yourdomain.com/*"
+# zone_name = "yourdomain.com"
+
+[observability]
+enabled = true
